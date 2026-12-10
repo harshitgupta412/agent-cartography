@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NeurIPS 2026 research brief</title><style>:root { color-scheme: light; --ink: #162536; --slate: #465b70; --link: #164aa5; --line: #d5dfe9; --paper: #fff; --floor: #eff4f8; --radius: 10px; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--floor); color: var(--ink); font: 16px/1.55 system-ui, sans-serif; }
+header, main { margin-inline: auto; max-width: 1180px; padding: 22px clamp(16px, 4vw, 48px); }
+header { padding-top: 28px; padding-bottom: 3px; }
+nav, .links, .paging { display: flex; gap: 10px 20px; flex-wrap: wrap; align-items: center; }
+a { color: var(--link); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #436ecc; outline-offset: 3px; }
+h1 { font-size: clamp(30px, 5vw, 54px); line-height: 1.06; letter-spacing: -.04em; margin: 8px 0 12px; }
+h2 { font-size: clamp(19px, 2.6vw, 25px); margin: 0 0 8px; line-height: 1.26; }
+h3 { font-size: 18px; line-height: 1.32; margin: 0 0 6px; }
+p { margin: 0 0 10px; }
+.eyebrow { color: #375b86; font-size: .8rem; font-weight: 750; margin: 24px 0 0; }
+.intro { color: var(--slate); max-width: 74ch; }
+.caption, small { color: var(--slate); font-size: .88rem; }
+main { display: grid; gap: 20px; }
+.panel, article { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(14px, 2.3vw, 24px); }
+.stats { margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stats div { background: #e5eef9; padding: 11px 14px; border-radius: var(--radius); display: flex; flex-direction: column-reverse; }
+.stats dt { color: var(--slate); font-size: .86rem; }
+.stats dd { margin: 0; font-size: clamp(24px, 3.2vw, 35px); line-height: 1.25; font-variant-numeric: tabular-nums; font-weight: 720; }
+.stats + p { margin-top: -11px; }
+.chart-row { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(230px, 1.7fr); gap: 14px; padding: 8px 0; align-items: center; border-bottom: 1px solid var(--line); }
+.chart-row small { display: block; }
+.chart-row + .caption { margin: 11px 0 0; }
+.bar { display: grid; grid-template-columns: 3em 1fr 3.4em; align-items: center; gap: 8px; font-size: .83rem; font-variant-numeric: tabular-nums; }
+.rail { height: .6em; background: #eaf0f6; border-radius: 4px; }
+.rail i { display: block; height: 100%; border-radius: inherit; }
+.y2025 { background: #7d91ac; }
+.y2026 { background: #2f64bf; }
+.reading-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.reading-grid article { display: flex; flex-direction: column; }
+details { margin: 8px 0; }
+details > summary { cursor: pointer; font-weight: 650; }
+details > p { margin-top: 6px; }
+.reading-grid .links { margin-top: auto; }
+.links { font-size: .9rem; }
+.filters { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+.filters label { display: grid; gap: 4px; align-content: start; color: var(--slate); font-weight: 650; font-size: .88rem; }
+.filters label[hidden] { display: none; }
+.filters .wide { grid-column: 1 / -1; }
+input, select, button { width: 100%; font: inherit; min-height: 42px; border: 1px solid #aebdcc; border-radius: 6px; color: var(--ink); background: var(--paper); padding: 6px 9px; }
+button { width: auto; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+.results-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.results-toolbar p { margin: 0; }
+#results { display: grid; gap: 9px; }
+#results article { padding-block: 14px; overflow-wrap: anywhere; }
+.chip { display: inline-block; margin: 0 .35em .25em 0; border-radius: 4px; color: #315274; background: #e8f0f8; padding: 2px 6px; font-size: .8rem; }
+.schedule { padding: 7px 0; border-top: 1px solid var(--line); }
+.schedule:first-of-type { margin-top: 7px; }
+.schedule p { margin: 0; }
+.paging { justify-content: center; }
+@media (max-width: 640px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reading-grid, .chart-row { grid-template-columns: 1fr; }
+}
+</style></head><body><header>
+<nav aria-label="Research wiki"><a href="overview-preview.html">Wiki overview</a>
+<a href="https://neurips.cc/virtual/2026/">Search the program</a>
+<a href="reviewed-findings.html">Reviewed findings</a></nav>
+<p class="eyebrow">NeurIPS 2026 · December 7 program snapshot</p>
+<h1>NeurIPS 2026 research brief</h1><p class="intro">Twelve paper explainers and two workshop reading lists, with source checks and links into the public program.</p></header><main><dl class="stats" aria-label="Program export counts"><div><dt>distinct works</dt><dd>9,113</dd></div><div><dt>appearances</dt><dd>9,275</dd></div><div><dt>poster entries with media</dt><dd>4,496</dd></div><div><dt>workshops</dt><dd>102</dd></div></dl>
+<p class="caption">9,142 poster entries and 133 oral entries.
+6 entries lack a session time. 49 workshops have an organizer paper or poster list.</p><section class="panel" aria-labelledby="topics"><h2 id="topics">Topic share across two editions</h2>
+<p class="caption">Selected topics from Hadi Mohammadi’s independent Atlas. The same taxonomy is applied to 5,856 works in 2025 and 9,110 in 2026. Each bar uses a 0–10% scale.</p>
+<div class="chart-row"><div><strong>Efficient LLMs and architectures</strong><small>771 works in 2026</small></div><div><div class="bar"><span>2025</span><span class="rail" aria-hidden="true"><i class="y2025" style="width:84.0%"></i></span><strong>8.4%</strong></div><div class="bar"><span>2026</span><span class="rail" aria-hidden="true"><i class="y2026" style="width:85.0%"></i></span><strong>8.5%</strong></div></div></div><div class="chart-row"><div><strong>LLM agents</strong><small>620 works in 2026</small></div><div><div class="bar"><span>2025</span><span class="rail" aria-hidden="true"><i class="y2025" style="width:29.0%"></i></span><strong>2.9%</strong></div><div class="bar"><span>2026</span><span class="rail" aria-hidden="true"><i class="y2026" style="width:68.0%"></i></span><strong>6.8%</strong></div></div></div><div class="chart-row"><div><strong>Vision-language and speech models</strong><small>550 works in 2026</small></div><div><div class="bar"><span>2025</span><span class="rail" aria-hidden="true"><i class="y2025" style="width:67.0%"></i></span><strong>6.7%</strong></div><div class="bar"><span>2026</span><span class="rail" aria-hidden="true"><i class="y2026" style="width:60.0%"></i></span><strong>6.0%</strong></div></div></div><div class="chart-row"><div><strong>Diffusion, flows and inference</strong><small>417 works in 2026</small></div><div><div class="bar"><span>2025</span><span class="rail" aria-hidden="true"><i class="y2025" style="width:39.0%"></i></span><strong>3.9%</strong></div><div class="bar"><span>2026</span><span class="rail" aria-hidden="true"><i class="y2026" style="width:46.0%"></i></span><strong>4.6%</strong></div></div></div><div class="chart-row"><div><strong>Robotics and embodied AI</strong><small>405 works in 2026</small></div><div><div class="bar"><span>2025</span><span class="rail" aria-hidden="true"><i class="y2025" style="width:37.0%"></i></span><strong>3.7%</strong></div><div class="bar"><span>2026</span><span class="rail" aria-hidden="true"><i class="y2026" style="width:44.0%"></i></span><strong>4.4%</strong></div></div></div><div class="chart-row"><div><strong>Image and 3D generation</strong><small>375 works in 2026</small></div><div><div class="bar"><span>2025</span><span class="rail" aria-hidden="true"><i class="y2025" style="width:56.0%"></i></span><strong>5.6%</strong></div><div class="bar"><span>2026</span><span class="rail" aria-hidden="true"><i class="y2026" style="width:41.0%"></i></span><strong>4.1%</strong></div></div></div><p class="caption"><a href="https://mohammadi.cv/neurips/2026/appendix.html">Atlas data and cluster definitions</a></p></section><section><h2>Agent evaluation</h2><div class="reading-grid"><article><h3>AgentAbstain</h3><p>The benchmark uses 263 act/abstain pairs across 42 executable environments. Each pair counts only when the system handles both versions correctly. Of the tested configurations Gemini 3.1 Pro with ADK scored 59.5% paired and Opus 4.7 with Claude SDK scored 59.4%. Their separate act and abstain rates were 90.5% and 65.4%, and 76.5% and 79.0%, respectively.</p>
+<details><summary>Scope and source</summary><p>Author-reported results for fixed model, SDK and task variants. The near-equal paired scores conceal different failure profiles.</p>
+<p class="caption">Benchmark construction and main model results table</p></details>
+<div class="links"><a href="https://agentabstain.github.io/">Source</a>
+<a href="catalogue.html?q=4e6591fd3ed113ddfd88da02">Evidence record</a>
+<a href="https://neurips.cc/virtual/2026/">Appearances</a></div></article><article><h3>SkillsBench</h3><p>SkillsBench arXiv v4 (14 Jun 2026) / v1.1 release (16 Jun): 87 tasks, 8 domains, 18 model-harness configs, 4 harnesses, 3 trials, paired no-skill vs curated; macro pass rate 33.9% -&gt; 50.5% (+16.6 pp; 25.5% normalized gain), per-config gains +4.1 to +25.7 pp; fixed 9,396-slot frame with 9,396 result files available. Table 6 self-generated skills: Opus 4.7/Claude Code 43.0 -&gt; 34.9, GPT-5.5/Codex 46.8 -&gt; 35.5, Gemini 3.1 Pro/CLI 36.0 -&gt; 24.5. v1 had 86 tasks, +16.2 pp.</p>
+<details><summary>Scope and source</summary><p>Did not verify the &#x27;seven configs&#x27; or &#x27;84 main-analysis tasks&#x27; details of v1 beyond the abstract; per-config tables not individually audited.</p>
+<p class="caption">Abstract/Sec 1, Tables 2 and 6 (self-generated), App. protocol (9,396-slot frame), v1 abstract</p></details>
+<div class="links"><a href="https://arxiv.org/html/2602.12670v4">Source</a>
+<a href="catalogue.html?q=c54a223034b7faa827ac69c6">Evidence record</a>
+<a href="https://neurips.cc/virtual/2026/">Appearances</a></div></article><article><h3>Chi-Bench</h3><p>The authors test whether agents can complete simulated policy-heavy healthcare workflows, including producing required final artifacts. Claude Code with Opus 4.6 led the reported pass@1 table at 28.0%. Every reported configuration scored below 20% on strict pass^3, which requires three successful runs.</p>
+<details><summary>Scope and source</summary><p>Simulator and harness-specific author results. These runs measure workflow completion within the benchmark, with some required policy materials distributed under separate access terms.</p>
+<p class="caption">Evaluation metrics and Key Results in README</p></details>
+<div class="links"><a href="https://github.com/actava-ai/chi-bench">Source</a>
+<a href="catalogue.html?q=f2292cb0e46d48153e872784">Evidence record</a>
+<a href="https://neurips.cc/virtual/2026/">Appearances</a></div></article><article><h3>Fisher-R1</h3><p>Fisher-R1 trains agents to choose and execute statistical tests with checkable outcomes. On P-Bench P-Hard, Fisher-R1-14B scored 33.0% ± 1.7 on strict pass@1, GPT-5.4 30.5% ± 1.6, and DeepSeek V4 Pro 26.3% ± 3.0 in Table 1. Strict scoring adds a numerical p-value check to the evaluation.</p>
+<details><summary>Scope and source</summary><p>Matched benchmark table with author-reported uncertainty. These results concern P-Hard and strict pass@1.</p>
+<p class="caption">§5.2 and Table 1, P-Hard Strict pass@1</p></details>
+<div class="links"><a href="https://arxiv.org/html/2608.07437v2#S5.SS2">Source</a>
+<a href="catalogue.html?q=c479b635889e7788ef090d02">Evidence record</a>
+<a href="https://neurips.cc/virtual/2026/">Appearances</a></div></article></div></section><section><h2>Inference and embodied agents</h2><div class="reading-grid"><article><h3>SparDA</h3><p>A learned Forecast projection selects likely next-layer KV blocks so transfers can overlap current-layer work. The authors report up to 1.7× decode speedup versus sparse-attention offload. A different comparison reports up to 5.3× decode throughput on MiniCPM4.1-8B versus the non-offload sparse baseline, with larger feasible batches.</p>
+<details><summary>Scope and source</summary><p>The speed and throughput maxima use different baselines and settings. They describe model inference under the authors&#x27; hardware and implementation conditions.</p>
+<p class="caption">arXiv v2 abstract, Forecast and 8B model comparisons</p></details>
+<div class="links"><a href="https://arxiv.org/abs/2606.04511v2">Source</a>
+<a href="catalogue.html?q=c0fdd1f38a8021b536932ece">Evidence record</a>
+<a href="https://neurips.cc/virtual/2026/">Appearances</a></div></article><article><h3>Renoise Consistency</h3><p>For masked diffusion language models, the authors mask different parts of an initial generation, reconstruct from scattered token contexts and use majority voting over reconstructions. The method is a decoding-time correction procedure.</p>
+<details><summary>Scope and source</summary><p>This check covers the decoding mechanism shown in the slides. The examples and experiments concern the tested diffusion models.</p>
+<p class="caption">Author slides 6–9, method and majority voting</p></details>
+<div class="links"><a href="https://neurips.cc/media/neurips-2026/Slides/151651_6l3Nv8D.pdf">Source</a>
+<a href="catalogue.html?q=f0fe3e2c7d965e30bf47ab89">Evidence record</a>
+<a href="https://neurips.cc/virtual/2026/">Appearances</a></div></article><article><h3>ProCompNav</h3><p>A navigation agent collects candidate objects and asks yes/no questions that partition the candidate set. In the authors&#x27; user studies, 20 of 20 participants preferred binary questions to describing the target, and 14 of 20 preferred collecting candidates before asking to asking during search.</p>
+<details><summary>Scope and source</summary><p>Separate preference comparisons within the authors&#x27; interactive navigation setup. Their preference counts measure specific interaction choices.</p>
+<p class="caption">Method, Describe It vs. Just Say Yes, Interrupt Often vs. Ask Once</p></details>
+<div class="links"><a href="https://tree-jhk.github.io/procompnav/">Source</a>
+<a href="catalogue.html?q=b8796fec2d8bfa0190ed31a9">Evidence record</a>
+<a href="https://neurips.cc/virtual/2026/">Appearances</a></div></article><article><h3>MolmoMotion</h3><p>The model forecasts object-grounded 3D point trajectories from language instructions. PointMotionBench covers 111 object categories and 61 motion types. The authors separately demonstrate uses in robot manipulation and video generation.</p>
+<details><summary>Scope and source</summary><p>The benchmark measures forecast quality. The applications are demonstrated separately from the benchmark scores.</p>
+<p class="caption">Abstract, PointMotionBench and downstream applications</p></details>
+<div class="links"><a href="https://arxiv.org/abs/2606.18558">Source</a>
+<a href="catalogue.html?q=368069643402f1d34b128fdb">Evidence record</a>
+<a href="https://neurips.cc/virtual/2026/">Appearances</a></div></article></div></section><section><h2>Measurement and theory</h2><div class="reading-grid"><article><h3>The Dead Salmons of AI Interpretability</h3><p>The authors argue for negative controls, explicit hypotheses and uncertainty in interpretability studies. A negative control tests whether an explanation procedure can produce apparent structure when the target signal has been removed.</p>
+<details><summary>Scope and source</summary><p>A methodological position with examples. Each proposed control needs to match the specific explanation and alternative hypothesis.</p>
+<p class="caption">Abstract and methodological discussion of controls and statistics</p></details>
+<div class="links"><a href="https://arxiv.org/abs/2512.18792">Source</a>
+<a href="catalogue.html?q=216cfe2aa13246fa441d4f8e">Evidence record</a>
+<a href="https://neurips.cc/virtual/2026/">Appearances</a></div></article><article><h3>TSB-SEG</h3><p>TSB-SEG evaluates 26 algorithms across 592 time series from eight datasets. Change-point detection and repeated-state detection have distinct objectives. The authors report that no detector dominates across datasets and that per-dataset tuning matters.</p>
+<details><summary>Scope and source</summary><p>Author-reported benchmark conclusions depend on the datasets, objectives and tuning protocol.</p>
+<p class="caption">Abstract, benchmark composition and findings (a)–(c)</p></details>
+<div class="links"><a href="https://arxiv.org/abs/2611.03039">Source</a>
+<a href="catalogue.html?q=f63513ae4fc4964d36707b88">Evidence record</a>
+<a href="https://neurips.cc/virtual/2026/">Appearances</a></div></article><article><h3>OpenWhistle</h3><p>The dataset describes about 180,000 detected whistle events and 8,354 expert-labeled whistles from recordings of five dolphins, with detection and classification experiments. The author site distinguishes the larger detection inventory from expert annotations.</p>
+<details><summary>Scope and source</summary><p>A small group of dolphins in a semi-natural setting. Whistle type alone does not identify the caller.</p>
+<p class="caption">Topline dataset counts, expert-labeled repertoire and benchmark experiments</p></details>
+<div class="links"><a href="https://sumbre-lab.github.io/openwhistle/">Source</a>
+<a href="catalogue.html?q=1968102c3aaee0cedd735b63">Evidence record</a>
+<a href="https://neurips.cc/virtual/2026/">Appearances</a></div></article><article><h3>The Power of a Random Sample in Online Algorithms</h3><p>A random initial fraction arrives in random order and the remainder can arrive adversarially. The authors prove a competitive guarantee for the secretary problem in this model and give results for variants and facility location.</p>
+<details><summary>Scope and source</summary><p>Mathematical guarantees under the paper&#x27;s two-stage arrival protocol.</p>
+<p class="caption">Conference oral event 152758, author abstract</p></details>
+<div class="links"><a href="https://neurips.cc/virtual/2026/loc/atlanta/oral/152758">Source</a>
+<a href="catalogue.html?q=6e1bf022c9efc693651d7f24">Evidence record</a>
+<a href="https://neurips.cc/virtual/2026/">Appearances</a></div></article></div></section><section><h2>Workshop reading lists</h2><div class="reading-grid"><article><h3>Can We Trust AI Evaluation? workshop reading list</h3><p>The list includes papers on model ranking under biased missingness and minimum detectable improvement for LLM judges.</p>
+<details><summary>Scope and source</summary><p>The receipt confirms inclusion in the organizer list. Check each paper separately for methods and results.</p>
+<p class="caption">Papers list, missingness and detectable improvement titles</p></details>
+<div class="links"><a href="https://tai-eval.github.io/papers/">Source</a>
+<a href="catalogue.html?q=190e65c7535d68137edc1bd7">Evidence record</a>
+<a href="https://neurips.cc/virtual/2026/">Workshop</a></div></article><article><h3>From Pretrained Representations to Acting Agents workshop reading list</h3><p>The list includes papers on task inference beyond least squares and adapting pretrained behavior models through continual reward-free experience.</p>
+<details><summary>Scope and source</summary><p>The receipt confirms inclusion in the organizer list. Check each paper separately for methods and results.</p>
+<p class="caption">Accepted papers, task inference and adaptive behavior foundation model entries</p></details>
+<div class="links"><a href="https://ptaworkshop.github.io/accepted-papers.html">Source</a>
+<a href="catalogue.html?q=83bff839f57b55dffc54f1a9">Evidence record</a>
+<a href="https://neurips.cc/virtual/2026/">Workshop</a></div></article></div></section><section class="panel"><h2>Download the snapshot</h2><div class="links">
+<a href="https://neurips.cc/virtual/2026/" download>All CSVs (.zip)</a>
+<a href="https://neurips.cc/virtual/2026/" download>Works CSV</a>
+<a href="https://neurips.cc/virtual/2026/" download>Appearances CSV</a>
+<a href="https://neurips.cc/virtual/2026/" download>Workshops CSV</a>
+<a href="https://neurips.cc/virtual/2026/">Export methodology</a></div></section></main></body></html>

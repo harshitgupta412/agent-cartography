@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Overview | Agent Cartography</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f8f7f3;--paper:#fff;--soft:#efede6;--line:#dcd8cc;
+  --ink:#22251f;--muted:#50584d;--accent:#25583f;--accent-bg:#e9f0e8;
+  --hero:#183a2c;--hero-text:#fffdf4;--hero-muted:#d1e1d5;--hero-line:#5f7d6b;
+  --warn:#775019;--warn-bg:#fbefd4;--fixed:#41478b;--fixed-bg:#eeedfa;
+  --radius:14px;--copy:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --display:Georgia,"Times New Roman",serif
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;
+    --bg:#131813;--paper:#1d241d;--soft:#272e25;--line:#414b3f;
+    --ink:#f5f3e8;--muted:#c0cabd;--accent:#afd9b9;--accent-bg:#29382d;
+    --hero:#233f2f;--hero-text:#fffdf4;--hero-muted:#d5e5d8;--hero-line:#708c78;
+    --warn:#f4ca7b;--warn-bg:#47351e;--fixed:#e0deff;--fixed-bg:#383752
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 var(--copy)}
+a{color:var(--accent);text-underline-offset:.19em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--display);font-weight:500;line-height:1.12;letter-spacing:-.025em}
+h1{font-size:clamp(2.5rem,6.5vw,5rem)}
+h2{font-size:clamp(1.65rem,3vw,2.35rem)}
+h3{font-size:1.12rem;line-height:1.35}
+p+p{margin-top:.65rem}
+main,footer,.site-nav{width:min(1120px,calc(100% - 2rem));margin-inline:auto}
+main{padding-block:1.8rem 3rem}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1.2rem;border-top:1px solid var(--line);padding:1rem 0 2rem;color:var(--muted);font-size:.88rem}
+.site-header{border-bottom:1px solid var(--line)}
+.site-nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1.5rem;flex-wrap:wrap;padding-block:.65rem}
+.site-nav ul,.inline-links{display:flex;align-items:center;gap:.35rem .85rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.site-nav a{display:inline-block;color:var(--ink);text-decoration:none;padding:.35rem .1rem;border-bottom:2px solid transparent}
+.site-nav a:hover,.site-nav a[aria-current=page]{color:var(--accent);border-color:currentColor}
+.site-nav li{font-size:.9rem}
+.site-nav .wordmark{font-family:var(--display);font-size:1.2rem;letter-spacing:-.025em}
+.skip{position:absolute;inset:1rem auto auto 1rem;transform:translateY(-200%);z-index:1;background:var(--paper);padding:.6rem .9rem}
+.skip:focus{transform:none}
+.hero{background:var(--hero);color:var(--hero-text);padding:clamp(1.4rem,5vw,3.65rem);border-radius:var(--radius)}
+.hero p{color:var(--hero-muted)}
+.hero-intro{max-width:38rem;margin-top:.8rem;font-size:clamp(1rem,2vw,1.17rem)}
+.hero .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1.1rem;margin-top:1.3rem}
+.hero a{color:var(--hero-text)}
+.hero a:focus-visible{outline-color:var(--hero-text)}
+.hero .primary{display:inline-block;background:var(--hero-text);color:#183a2c;border-radius:.45rem;padding:.55rem .9rem;text-decoration:none;font-weight:700}
+.hero .primary:hover{background:#e9f0e8;text-decoration:underline}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem 1rem;border-top:1px solid var(--hero-line);padding:1rem 0 0;margin:1.5rem 0 0}
+.hero-stats div{display:flex;flex-direction:column;min-width:0}
+.hero-stats dt{color:var(--hero-muted);font-size:.86rem;line-height:1.35}
+.hero-stats dd{order:-1;font-family:var(--display);font-size:clamp(1.45rem,4.6vw,2.4rem);line-height:1.12;margin:0 0 .22rem}
+.stack{display:grid;gap:1rem;margin-top:1rem}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1rem,3.1vw,1.75rem);min-width:0}
+.panel>.intro,.page-lead{color:var(--muted);max-width:49rem;margin-top:.55rem}
+.page-head{margin-bottom:1.15rem}
+.page-head h1{font-size:clamp(2.35rem,5.2vw,4rem)}
+.page-lead{font-size:1.05rem}
+.section-title{margin-bottom:.65rem}
+.two-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin:.9rem 0 0;padding:0}
+.flow.access{grid-template-columns:repeat(3,minmax(0,1fr))}
+.flow li{min-width:0;background:var(--accent-bg);border:1px solid var(--line);border-radius:.6rem;padding:.75rem .8rem;position:relative}
+.flow li:not(:last-child)::after{content:"";position:absolute;inset:50% -.36rem auto auto;width:.38rem;height:.38rem;border:solid var(--accent);border-width:1px 1px 0 0;transform:translateY(-50%) rotate(45deg)}
+.flow.access li:nth-child(3)::after{display:none}
+.flow strong,.flow a{display:block;margin:0 0 .15rem;font-weight:700}
+.flow p,.meta{font-size:.9rem;color:var(--muted)}
+.topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1.4rem;margin-top:.8rem}
+.topic-grid article{border-top:1px solid var(--line);padding:.9rem 0;min-width:0}
+.topic-grid p{margin:.32rem 0 .6rem;color:var(--muted);font-size:.92rem}
+.topic-grid .inline-links{font-size:.86rem}
+.tag{display:inline-block;border-radius:.35rem;background:var(--accent-bg);color:var(--accent);padding:.11rem .43rem;text-decoration:none}
+.tag:hover{text-decoration:underline}
+.bars{list-style:none;display:grid;gap:.46rem;margin:.9rem 0 0;padding:0}
+.bars li{display:grid;grid-template-columns:minmax(7rem,1.15fr) minmax(2.5rem,1fr) auto;align-items:center;gap:.45rem .65rem;font-size:.9rem}
+.bar-track{display:block;height:.46rem;background:var(--accent-bg);border-radius:1rem;overflow:hidden}
+.bar-track span{display:block;width:var(--bar-width);height:100%;background:var(--accent);border-radius:inherit}
+.bars strong{min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.bars a{overflow-wrap:anywhere}
+.featured{display:grid;gap:.7rem;margin-top:.75rem}
+.featured article{border-top:1px solid var(--line);padding-top:.65rem}
+.featured p{margin-top:.35rem;font-size:.92rem}
+.status{display:inline-block;background:var(--accent-bg);color:var(--accent);border-radius:.35rem;padding:.08rem .4rem;font-size:.83rem;font-weight:650}
+.status.qualified{background:var(--warn-bg);color:var(--warn)}
+.status.corrected{background:var(--fixed-bg);color:var(--fixed)}
+.status.citation-only{background:var(--soft);color:var(--muted)}
+.status-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem 1.1rem;margin:.65rem 0 0;padding:0}
+.status-list li{font-size:.9rem;line-height:1.45}
+.status-list .status{margin-right:.35rem}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem .8rem;padding:0;border:0;margin:0}
+.controls .search{grid-column:span 2}
+.field{min-width:0}
+.field label{display:block;font-size:.86rem;font-weight:700;padding-bottom:.2rem}
+.field input,.field select,button{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--muted);border-radius:.4rem;padding:.47rem .6rem;max-width:100%}
+.field input,.field select{width:100%}
+.field input::placeholder{color:var(--muted)}
+button{cursor:pointer}
+button:hover{background:var(--accent-bg);color:var(--accent)}
+.toolbar{display:flex;align-items:center;gap:.55rem .85rem;flex-wrap:wrap;margin-top:.85rem;font-size:.9rem}
+.toolbar output{margin-right:auto;color:var(--muted)}
+.toolbar p{margin:0}
+.results{display:grid;gap:.7rem;margin-top:.8rem}
+.evidence{background:var(--paper);border:1px solid var(--line);border-radius:.65rem;padding:.9rem 1rem;overflow-wrap:anywhere}
+.evidence:target,.evidence.selected{border-color:var(--accent);box-shadow:inset 4px 0 var(--accent)}
+.evidence h3{margin:.4rem 0}
+.evidence .meta,.evidence .inline-links{margin-top:.5rem}
+.evidence .inline-links{font-size:.89rem}
+.evidence .card-date{margin-left:.35rem}
+.limit{color:var(--muted);font-size:.91rem;margin-top:.45rem}
+.limit strong{color:var(--ink)}
+.load{display:block;margin:1rem auto 0}
+.evidence-key{margin-top:1rem;color:var(--muted)}
+.evidence-key summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:.85rem 0 0}
+.profile-grid article{border:1px solid var(--line);border-radius:.55rem;padding:.7rem .8rem}
+.profile-grid p{margin-top:.3rem}
+code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.86em;overflow-wrap:anywhere}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){
+  .two-columns{grid-template-columns:1fr}
+  .topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow li:nth-child(2)::after{display:none}
+  .flow.access li:nth-child(2)::after{display:block}
+}
+@media(max-width:520px){
+  main,footer,.site-nav{width:calc(100% - 1.2rem)}
+  main{padding-top:1rem}
+  .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .topic-grid,.status-list,.profile-grid{grid-template-columns:1fr}
+  .flow.access{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow.access li:nth-child(3)::after{display:block}
+  .flow.access li:nth-child(even)::after{display:none}
+  .bars li{grid-template-columns:minmax(5rem,1.15fr) minmax(1.5rem,1fr) auto}
+}
+</style>
+</head>
+<body data-page="overview-preview.html">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><nav class="site-nav" aria-label="Wiki">
+<a class="wordmark" href="overview-preview.html">Agent Cartography</a><ul><li><a href="overview-preview.html" aria-current="page">Overview</a></li><li><a href="catalogue.html">Catalogue</a></li><li><a href="reviewed-findings.html">Reviewed findings</a></li><li><a href="agent-access.html">Agent access</a></li></ul>
+</nav></header>
+<main id="main">
+<header class="hero">
+<h1>Agent Cartography</h1>
+<p class="hero-intro">Research on how agents find evidence, use it to make decisions and act within defined authority.</p>
+<div class="actions"><a class="primary" href="catalogue.html">Search the evidence</a>
+<a href="../../book/dist/agent-cartography.html">Read the book</a>
+<a href="../../reports/FINAL-REPORT.md">Read the report</a></div>
+<dl class="hero-stats">
+<div><dt>Evidence records</dt><dd>879</dd></div>
+<div><dt>Reviewed findings</dt><dd>860</dd></div>
+<div><dt>Tagged benchmarks</dt><dd>234</dd></div>
+</dl>
+</header>
+<div class="stack">
+<section class="panel"><h2>From source to verified result</h2>
+<ol class="flow" role="list"><li><a href="catalogue.html?topic=domain-corpus">Corpus</a><p>Preserve authority, version and source locator.</p></li><li><a href="catalogue.html?topic=retrieval-methods">Retrieval</a><p>Find and rank evidence for the task.</p></li><li><a href="catalogue.html?topic=harness">Agent harness</a><p>Manage context, tools, execution and review.</p></li><li><a href="catalogue.html?topic=evaluation">Evaluation</a><p>Verify the evidence, answer and external effect.</p></li></ol></section>
+<section class="panel"><h2>Browse by topic</h2><div class="topic-grid"><article><h3>Agent architecture and harnesses</h3><p>How agents plan, use tools, hand work off and recover from interruptions.</p>
+<ul class="inline-links"><li><a href="catalogue.html?topic=architecture" class="tag">Architecture</a></li><li><a href="catalogue.html?topic=harness" class="tag">Harness</a></li><li><a href="catalogue.html?topic=harness-and-software-dev" class="tag">Harness and software dev</a></li><li><a href="catalogue.html?topic=organization-swarms" class="tag">Organization swarms</a></li></ul></article><article><h3>Context, memory and improvement</h3><p>What agents retain, how they retrieve it and how their behavior improves.</p>
+<ul class="inline-links"><li><a href="catalogue.html?topic=context" class="tag">Context</a></li><li><a href="catalogue.html?topic=memory" class="tag">Memory</a></li><li><a href="catalogue.html?topic=agent-learning" class="tag">Agent learning</a></li><li><a href="catalogue.html?topic=agent-improvement" class="tag">Agent improvement</a></li></ul></article><article><h3>Corpus and ingestion</h3><p>How domain authority, enterprise permissions and document structure travel with evidence.</p>
+<ul class="inline-links"><li><a href="catalogue.html?topic=domain-corpus" class="tag">Domain corpus</a></li><li><a href="catalogue.html?topic=enterprise-corpus" class="tag">Enterprise corpus</a></li><li><a href="catalogue.html?topic=ingestion" class="tag">Ingestion</a></li><li><a href="catalogue.html?topic=document-parsing" class="tag">Document parsing</a></li></ul></article><article><h3>Retrieval and knowledge delivery</h3><p>How search, indexing, reranking and curated wikis serve people and agents.</p>
+<ul class="inline-links"><li><a href="catalogue.html?topic=retrieval-methods" class="tag">Retrieval methods</a></li><li><a href="catalogue.html?topic=indexing-systems" class="tag">Indexing systems</a></li><li><a href="catalogue.html?topic=wiki" class="tag">Wiki</a></li><li><a href="catalogue.html?topic=wiki-construction" class="tag">Wiki construction</a></li></ul></article><article><h3>Evaluation and benchmarks</h3><p>What each harness measures and which conditions bound a reported result.</p>
+<ul class="inline-links"><li><a href="catalogue.html?topic=evaluation" class="tag">Evaluation</a></li><li><a href="catalogue.html?topic=agent-benchmarks" class="tag">Agent benchmarks</a></li><li><a href="catalogue.html?topic=retrieval-evaluation" class="tag">Retrieval evaluation</a></li><li><a href="catalogue.html?topic=retrieval-benchmarks" class="tag">Retrieval benchmarks</a></li></ul></article><article><h3>Tools, runtime and access</h3><p>How an execution environment scopes tools, credentials and the effects an agent can commit.</p>
+<ul class="inline-links"><li><a href="catalogue.html?topic=agent-access" class="tag">Agent access</a></li><li><a href="catalogue.html?topic=runtime" class="tag">Runtime</a></li><li><a href="catalogue.html?topic=tools" class="tag">Tools</a></li><li><a href="catalogue.html?topic=runtime-sandboxes" class="tag">Runtime sandboxes</a></li></ul></article></div></section>
+<div class="two-columns"><section class="panel"><h2>Benchmark coverage</h2>
+<p class="intro">Most frequently tagged benchmarks in this public collection, by evidence record count.</p>
+<ul class="bars"><li><span><a href="catalogue.html?benchmark=SWE-bench">SWE-bench</a></span><span class="bar-track" aria-hidden="true"><span style="--bar-width:100.00%"></span></span><strong>27</strong></li><li><span><a href="catalogue.html?benchmark=BrowseComp">BrowseComp</a></span><span class="bar-track" aria-hidden="true"><span style="--bar-width:70.37%"></span></span><strong>19</strong></li><li><span><a href="catalogue.html?benchmark=SWE-bench+Verified">SWE-bench Verified</a></span><span class="bar-track" aria-hidden="true"><span style="--bar-width:51.85%"></span></span><strong>14</strong></li><li><span><a href="catalogue.html?benchmark=Terminal-Bench">Terminal-Bench</a></span><span class="bar-track" aria-hidden="true"><span style="--bar-width:48.15%"></span></span><strong>13</strong></li><li><span><a href="catalogue.html?benchmark=AgentDojo">AgentDojo</a></span><span class="bar-track" aria-hidden="true"><span style="--bar-width:44.44%"></span></span><strong>12</strong></li><li><span><a href="catalogue.html?benchmark=HotpotQA">HotpotQA</a></span><span class="bar-track" aria-hidden="true"><span style="--bar-width:40.74%"></span></span><strong>11</strong></li><li><span><a href="catalogue.html?benchmark=MuSiQue">MuSiQue</a></span><span class="bar-track" aria-hidden="true"><span style="--bar-width:40.74%"></span></span><strong>11</strong></li><li><span><a href="catalogue.html?benchmark=GAIA">GAIA</a></span><span class="bar-track" aria-hidden="true"><span style="--bar-width:37.04%"></span></span><strong>10</strong></li></ul></section><section class="panel"><h2>Selected benchmark findings</h2>
+<p class="intro">Read each result with its setup and limits.</p>
+<div class="featured"><article><h3><a href="catalogue.html?q=f0c52c2bd80f046d82484de3">WikiLoop (Ming, Li, Que; Tencent; Jul 29 2026)</a></h3><p>AuthTrace All AC with shared Qwen3.5-9B answer backbone: WikiLoop 62.6, base LLM-Wiki 56.3, HippoRAG2 55.8, BM25 31.0. Native indexing and retrieval retained per method.</p><p class="limit"><strong>Scope</strong> AuthTrace study train/eval share underlying corpus and initial wiki (query labels split); methods differ in indexing; paired edit tests on discarded copies. Transfer only HotpotQA/MuSiQue and one larger backbone. No private enterprise access/ACL validation.</p></article><article><h3><a href="catalogue.html?q=7ea0779d0c44264a70b9e793">SearchWiki (Singh et al.; IBM/BIT; Aug 30 2026)</a></h3><p>With the same SearchWiki harness, ViDoRe v3 QA macro across eight splits was 63.95±0.76% for untrained Qwen3.5-9B and 71.35±0.73% WikiResearcher-9B (95% CI half-width, bootstrap 10,000).</p><p class="limit"><strong>Scope</strong> model training changes along with navigation behavior; don&#x27;t equate improvement to wiki alone. Corpus/split, parser and judge conditions. Compilation cost and private mutable-corpus lifecycle not established. No local reproduction.</p></article></div></section></div>
+<section class="panel"><h2>Maps and reading guides</h2>
+<ul class="inline-links">
+<li><a href="../architecture-map.html">Domain and enterprise retrieval</a></li>
+<li><a href="../software-development-map.html">Agentic software development</a></li>
+<li><a href="decision-brief.html">Design decision brief</a></li>
+<li><a href="neurips-2026.html">NeurIPS 2026 reading guide</a></li>
+</ul></section>
+<section class="panel"><h2>How to read the evidence</h2><ul class="status-list"><li><span class="status source-checked">Source checked</span> A reviewer matched the claim to the cited source.</li><li><span class="status qualified">Qualified on review</span> A reviewer narrowed how the claim can be interpreted.</li><li><span class="status corrected">Corrected on review</span> The public record reflects a correction from review.</li><li><span class="status citation-only">Citation only</span> A bibliographic lead for further reading.</li></ul></section>
+<section class="panel"><h2>Use the evidence in another tool</h2>
+<p class="intro">Read <a href="../../data/evidence.jsonl">the evidence JSONL</a> directly or run
+<code>python3 tools/search.py --help</code> from the repository root. Keep the record ID, source URL
+and limitations with any claim you retrieve.</p></section>
+</div>
+</main>
+<footer>
+<ul class="inline-links"><li><a href="../../reports/FINAL-REPORT.md">Research report</a></li>
+<li><a href="../../book/dist/agent-cartography.html">Book</a></li>
+<li><a href="../../data/evidence.jsonl">Evidence JSONL</a></li></ul>
+<span>Public research wiki</span>
+</footer>
+
+</body>
+</html>

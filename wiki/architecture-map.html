@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Two retrieval architectures · Research atlas</title>
+<style>
+:root{color-scheme:light dark;--bg:#edf3f8;--panel:#fff;--ink:#172b43;--muted:#53687e;--line:#cbd8e5;--domain:#235e99;--internal:#137569;--shared:#6951ad;--note:#fff3d6;--link:#125c9e}
+@media(prefers-color-scheme:dark){:root{--bg:#111a25;--panel:#1d2b39;--ink:#e4edf7;--muted:#b8c8d8;--line:#3b5066;--domain:#92c1ff;--internal:#78d0bd;--shared:#c6b5ff;--note:#493a19;--link:#a8d2ff}}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:1180px;margin:auto;padding:20px}a{color:var(--link);text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:3px solid var(--link);outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,5vw,38px);line-height:1.1;letter-spacing:-.035em}h2{font-size:22px}h3{font-size:17px}header{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}.eyebrow{letter-spacing:.1em;font-weight:800;text-transform:uppercase;color:var(--muted);font-size:11px;margin-bottom:6px}.lede{font-size:14px;color:var(--muted);max-width:86ch;margin-top:8px}.nav{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-top:13px}.flag{display:inline-block;background:var(--note);padding:5px 10px;border-radius:6px;margin-top:10px;font-size:12px}.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lane{border:1px solid var(--line);border-top:5px solid var(--domain);border-radius:10px;background:var(--panel);padding:15px}.lane.internal{border-top-color:var(--internal)}.domain h2,.domain .stage-id{color:var(--domain)}.internal h2,.internal .stage-id{color:var(--internal)}.question{font-size:14px;padding:8px 10px;margin:9px 0 15px;background:var(--bg);border-radius:7px}.node{padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.node h3{display:flex;align-items:center;gap:8px}.stage-id{font-size:11px;font-weight:800;letter-spacing:.04em}.node p, .node li{font-size:13px;color:var(--muted)}.node ul{margin:6px 0;padding-left:18px}.node details{padding-top:7px;font-size:13px}.node summary{font-weight:650;cursor:pointer}.step-link{font-size:12px;display:inline-block;margin-top:7px}.arrow{height:23px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:22px;line-height:1}.merge{padding:0 12px;color:var(--shared)}.merge svg{width:100%;height:46px;display:block}.common{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px;border-top:5px solid var(--shared)}.common h2{color:var(--shared)}.common-grid{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:8px;margin-top:11px}.common-grid .arrow{height:auto;transform:rotate(-90deg)}.feedback{margin-top:12px;border:1px dashed var(--shared);border-radius:8px;padding:12px}.feedback h3{color:var(--shared)}.feedback p{font-size:13px;color:var(--muted);margin-top:4px}.comparison{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:12px;overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px;margin-top:10px;text-align:left}td,th{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted)}.notice{background:var(--note);border-radius:6px;padding:10px;font-size:13px;margin-top:12px}footer{font-size:12px;color:var(--muted);margin-top:12px}@media(max-width:720px){body{padding:10px}.lanes{grid-template-columns:1fr}.merge{display:none}.common{margin-top:12px}.common-grid{grid-template-columns:1fr}.common-grid .arrow{transform:none;height:18px}.node h3{display:block}}
+</style>
+</head><body>
+<header>
+<p class="eyebrow">Research atlas · reference architectures</p>
+<h1>Two retrieval systems, one evidence contract</h1>
+<p class="lede">Both systems preserve raw evidence and use derived search projections. Their indexing and routing priorities differ because what constitutes a correct answer differs.</p>
+<span class="flag">Provisional design · not an implemented enterprise retrieval service or benchmark result</span>
+<nav aria-label="Related research" class="nav"><a href="generated/overview-preview.html">Overview</a><a href="generated/overview-preview.html">Ingestion evidence</a><a href="generated/overview-preview.html">Retrieval evidence</a><a href="generated/overview-preview.html">Evaluation</a><a href="../docs/retrieval-blueprint.md">Full reference blueprint</a></nav>
+</header>
+<main>
+<div class="lanes">
+<section class="lane domain" aria-labelledby="domain">
+<h2 id="domain">Domain-specific corpus</h2><p class="question">“Which authoritative clause applies to this situation on a specified date?”</p>
+<div class="node"><h3><span class="stage-id">01 SOURCE</span> Authoritative corpus</h3><p>Standards, filings, regulations, reference works, manuals.</p><ul><li>Preserve edition, jurisdiction, source authority, applicability and effective dates.</li><li>Maintain exact citation hierarchy and amendment/version lineage.</li></ul><a class="step-link" href="generated/overview-preview.html">Domain evidence →</a></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="node"><h3><span class="stage-id">02 BUILD</span> Structured, versioned ingestion</h3><p>Native XML/HTML/office extraction first; page-specific OCR or table/visual parser when needed.</p><details open><summary>Evidence structure</summary><ul><li>Source version → sections → elements → exact locator</li><li>Terms, cross-references, authority, valid interval</li><li>Native tables/cells preserved separately from text</li></ul></details><a class="step-link" href="generated/overview-preview.html">Parsing and ingestion →</a></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="node"><h3><span class="stage-id">03 INDEX</span> Revision-aware projections</h3><p>Exact identifiers + BM25, dense/hybrid, reranking. Hierarchy and domain metadata for precise scope; typed links when validated and useful.</p><details><summary>Change handling</summary><ul><li>Versioned snapshots; explicit effective vs published time.</li><li>Derived embeddings, graph edges and summaries remain rebuildable.</li><li>Per-projection readiness and completeness receipt.</li></ul></details><a class="step-link" href="generated/overview-preview.html">Structured retrieval →</a></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="node"><h3><span class="stage-id">04 READ</span> Scope first, evidence second</h3><p>Determine applicable authority, time, term and section. Search, rerank, expand native context or traverse references. Retrieve original evidence, not just generated summaries.</p><details><summary>Primary failure checks</summary><ul><li>Correct source, wrong jurisdiction or edition</li><li>Missing exception or cited clause</li><li>Paraphrase mistaken for verbatim authority</li></ul></details></div>
+</section>
+<section class="lane internal" aria-labelledby="enterprise">
+<h2 id="enterprise">Internal organizational data</h2><p class="question">“What did team X decide, who owns it, and what is the current state?”</p>
+<div class="node"><h3><span class="stage-id">01 SOURCE</span> Heterogeneous connectors</h3><p>Docs, chat, email, tickets, code, database views, internal policies.</p><ul><li>Resolve native identity, object/version IDs, owner, project and user entitlements.</li><li>Record connector coverage, sync lag, deleted or inaccessible state.</li></ul><a class="step-link" href="generated/overview-preview.html">Enterprise evidence →</a></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="node"><h3><span class="stage-id">02 BUILD</span> Durable incremental acquisition</h3><p>Authorized synchronous preview; async event/queue ingestion, retries and reconciliation for the full collection.</p><details open><summary>Evidence structure</summary><ul><li>Source-native object, thread/attachment relationship, timestamp and owner</li><li>Document/element locator plus inherited access policy</li><li>Incremental content and entitlement-version state</li></ul></details><a class="step-link" href="generated/overview-preview.html">Parsing and ingestion →</a></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="node"><h3><span class="stage-id">03 INDEX</span> Authorized, fresh projections</h3><p>Entity/people/project metadata, lexical+dense candidates, permission-aware search, native fetch and governed SQL where appropriate.</p><details><summary>Change handling</summary><ul><li>Idempotent events, tombstone and source reconciliation.</li><li>Revocation independent of slower content refresh.</li><li>State freshness and access-filtered recall measured separately.</li></ul></details><a class="step-link" href="generated/overview-preview.html">Structured retrieval →</a></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="node"><h3><span class="stage-id">04 READ</span> Authorization first, evidence second</h3><p>Route by intent and native IDs. Prefilter admissible candidates, use indexed search or authorized live fetch, verify current state and cite original record/thread.</p><details><summary>Primary failure checks</summary><ul><li>Stale result or informal discussion treated as decision</li><li>Restricted contents or derived data exposed</li><li>Missing system, owner or attachment</li></ul></details></div>
+</section>
+</div>
+<div class="merge" aria-hidden="true"><svg viewBox="0 0 1000 46" preserveAspectRatio="none"><path d="M250,0 V12 H500 V39 M750,0 V12 H500" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M493,32 L500,43 L507,32" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+<section class="common">
+<h2>Shared retrieval contract and evaluation</h2>
+<p class="lede">Independent of which ranker or storage system wins a particular benchmark.</p>
+<div class="common-grid">
+<div class="node"><h3>Evidence result</h3><p>Original source identity + version + locator; retrieval route and scores, access and quality state, exact text or visual/table reference.</p></div><div class="arrow" aria-hidden="true">↓</div>
+<div class="node"><h3>Bounded research &amp; synthesis</h3><p>Choose next read path, collect distinct supporting and contradicting evidence, preserve explicit unknowns, validate claims independently.</p></div><div class="arrow" aria-hidden="true">↓</div>
+<div class="node"><h3>Answer or artifact</h3><p>Human: concise visual explanation with citations. Agent: structured evidence, exact filters and traceable source references.</p></div>
+</div>
+<div class="feedback"><h3>↺ Evaluate, diagnose, improve</h3><p>Measure parsing fidelity, source completeness, access/freshness, recall under token budget, ranking, attribution, task success, latency, cost, and human judgment. Preserve fixed benchmark snapshots. Remediate the failing stage, not only the answer prompt. <a href="../data/evaluations/README.md">Open measured comparisons</a>.</p></div>
+</section>
+<section class="comparison"><h2>What changes with the target?</h2>
+<table><thead><tr><th>Dimension</th><th>Domain corpus</th><th>Enterprise data</th></tr></thead><tbody>
+<tr><td>Ground truth</td><td>Authoritative applicable source and exact section/version.</td><td>Actual current organizational state; authoritative system/owner.</td></tr>
+<tr><td>Coverage diagnostic</td><td>Distinct applicable sources plus exceptions and required evidence, within budget.</td><td>Cross-source coverage and source-specific permissions, revocation, freshness.</td></tr>
+<tr><td>Index strategy</td><td>Lexical + semantic + scope/edition metadata; tested optional graph.</td><td>Lexical + semantic + tenancy/entity metadata; authorized live/native route when needed.</td></tr>
+<tr><td>Build priority</td><td>Native structure, clause and version fidelity; domain expert review of ambiguity.</td><td>Connector/identity correctness, incremental lifecycle and observable access policy.</td></tr>
+</tbody></table>
+<p class="notice">This map is a design hypothesis based on the cited <a href="../docs/retrieval-blueprint.md">reference blueprint</a>. Neither graphs, vectors nor shell navigation are presumed universally superior. Evidence groups and limitations remain inspectable in the <a href="generated/overview-preview.html">research explorer</a>. The research wiki itself currently indexes local public research notes; it is not an enterprise ACL service.</p></section>
+</main>
+<footer>Living research atlas · last checked 2026-12-09 Pacific · <a href="../README.md">Machine access and current limits</a></footer>
+</body></html>

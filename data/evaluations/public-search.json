@@ -1,0 +1,72 @@
+{
+  "route": "weighted BM25",
+  "corpus_records": 879,
+  "queries": 15,
+  "evidence_sha256": "040ba65cf08002e86a81e22a993d9653d8ff99db19f28f93eb8be21fcb0549b3",
+  "case_set_sha256": "7030a97872d58c291d2a30336296dc07641851bc33e6209a5e793a68de895292",
+  "hits_at_5": 13,
+  "hits_at_10": 13,
+  "mrr_at_10": 0.7889,
+  "ranks": [
+    {
+      "case_id": "public-01",
+      "rank": 1
+    },
+    {
+      "case_id": "public-02",
+      "rank": 1
+    },
+    {
+      "case_id": "public-03",
+      "rank": 1
+    },
+    {
+      "case_id": "public-04",
+      "rank": 3
+    },
+    {
+      "case_id": "public-05",
+      "rank": null
+    },
+    {
+      "case_id": "public-06",
+      "rank": 1
+    },
+    {
+      "case_id": "public-07",
+      "rank": 1
+    },
+    {
+      "case_id": "public-08",
+      "rank": 1
+    },
+    {
+      "case_id": "public-09",
+      "rank": 1
+    },
+    {
+      "case_id": "public-10",
+      "rank": null
+    },
+    {
+      "case_id": "public-11",
+      "rank": 1
+    },
+    {
+      "case_id": "public-12",
+      "rank": 2
+    },
+    {
+      "case_id": "public-13",
+      "rank": 1
+    },
+    {
+      "case_id": "public-14",
+      "rank": 1
+    },
+    {
+      "case_id": "public-15",
+      "rank": 1
+    }
+  ]
+}
