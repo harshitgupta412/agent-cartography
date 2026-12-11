@@ -1,0 +1,15 @@
+cff-version: "1.2.0"
+message: "If you use this research, cite the project and the primary sources supporting the claims you use."
+title: "Agent Cartography"
+type: dataset
+authors:
+  - name: "Harshit Gupta and contributors"
+repository-code: "https://github.com/harshitgupta412/agent-cartography"
+preferred-citation:
+  type: book
+  title: "Agent Cartography"
+  authors:
+    - name: "Harshit Gupta and contributors"
+  edition: "First edition"
+  year: 2026
+  url: "https://github.com/harshitgupta412/agent-cartography"

@@ -1,0 +1,63 @@
+{
+  "dataset": "data/arguana",
+  "model": "models/bge-small-en-v1.5",
+  "model_weights_sha256": "3c9f31665447c8911517620762200d2245a2518d6e7208acc78cd9db317e21ad",
+  "max_sequence_length": 512,
+  "device": "cpu",
+  "cpu_threads": 4,
+  "versions": {
+    "numpy": "2.2.6",
+    "torch": "2.8.0",
+    "sentence-transformers": "3.4.1",
+    "transformers": "4.53.3"
+  },
+  "corpus_docs": 8674,
+  "candidate_depth": 200,
+  "seed": 42,
+  "selected_lexical_alpha": 0.1,
+  "index_build_seconds": {
+    "scan": 0,
+    "bm25": 0.4140314169926569,
+    "dense": 139.27001149998978
+  },
+  "summary": {
+    "scan": {
+      "ndcg@10": 0.0533614823303937,
+      "recall@100": 0.315,
+      "p50_seconds": 0.24689899999066256,
+      "p95_seconds": 0.2552933329716325,
+      "illustrative_index_bytes": 0
+    },
+    "bm25": {
+      "ndcg@10": 0.408289106435188,
+      "recall@100": 0.915,
+      "p50_seconds": 0.036540520493872464,
+      "p95_seconds": 0.04900100000668317,
+      "illustrative_index_bytes": 37660329
+    },
+    "dense": {
+      "ndcg@10": 0.5881098419212305,
+      "recall@100": 0.995,
+      "p50_seconds": 0.03793474999838509,
+      "p95_seconds": 0.05990162497619167,
+      "illustrative_index_bytes": 13651234
+    },
+    "hybrid_rrf": {
+      "ndcg@10": 0.5409401846768634,
+      "recall@100": 0.99,
+      "p50_seconds": 0.07503449948853813,
+      "p95_seconds": 0.1089338330202736,
+      "illustrative_index_bytes": 51311563
+    },
+    "hybrid_convex": {
+      "ndcg@10": 0.6027075999733661,
+      "recall@100": 0.995,
+      "p50_seconds": 0.07507772900862619,
+      "p95_seconds": 0.10897279100026935,
+      "illustrative_index_bytes": 51311563
+    }
+  },
+  "caveat": "Local held-out subset of BEIR; full corpus. Rank-only, not end-to-end RAG. Unindexed word overlap (not agent). Dense exact fp32 normalized cosine. Hybrid latency serial estimate. Index bytes are BM25 postings+lengths compact JSON, dense matrix+IDs, excludes model/raw corpus and production overhead.",
+  "dev_queries": 100,
+  "test_queries": 200
+}
